@@ -1,0 +1,440 @@
+/* ページ全体の色・文字組み */
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #263238;
+  background: #f4f7f8;
+  line-height: 1.8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 40px 16px;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px clamp(20px, 6vw, 56px);
+  border: 1px solid #e3e9eb;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgb(38 50 56 / 6%);
+}
+
+main .eyebrow {
+  margin: 0 0 8px;
+  color: #527b78;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+main h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 5vw, 2.3rem);
+  line-height: 1.4;
+}
+
+main .introduction {
+  margin: 16px 0 32px;
+  color: #526168;
+}
+
+/* キャラクター紹介は会話の前に一覧で表示します */
+main .character-introductions {
+  margin: 0 0 32px;
+}
+
+main .character-introductions h2,
+main .references h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+main .character-introductions ul {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e3e9eb;
+  border-radius: 12px;
+  background: #f7f9fa;
+  list-style: none;
+}
+
+main .character-introductions .character-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+}
+
+main .character-introductions .character-card + .character-card {
+  border-top: 1px solid #e3e9eb;
+}
+
+main .character-introductions .character-avatar {
+  position: relative;
+  display: grid;
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  color: #245c58;
+  background: #d9efeb;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+main .character-introductions .character-avatar img {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+main .character-introductions .character-avatar.has-image img {
+  display: block;
+}
+
+main .character-introductions .character-avatar.has-image .character-avatar-initial {
+  display: none;
+}
+
+main .character-introductions .character-details {
+  min-width: 0;
+}
+
+main .character-introductions .character-name {
+  margin: 0 0 4px;
+  color: #263238;
+  font-size: 1rem;
+}
+
+main .character-introductions .character-description {
+  margin: 0;
+  color: #526168;
+}
+
+/* 話者列と吹き出し列を分け、会話の間隔を一定に保つ */
+main .conversation {
+  display: grid;
+  gap: 36px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+main .conversation .message {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--profile-width) minmax(0, 1fr) var(--profile-width);
+  align-items: start;
+  gap: 8px;
+  --profile-width: 88px;
+}
+
+main .conversation .message .speaker-profile {
+  position: absolute;
+  top: -21px;
+  left: 0;
+  display: flex;
+  width: var(--profile-width);
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+main .conversation .message.speaker-a .speaker-profile {
+  right: 0;
+  left: auto;
+}
+
+/* 話者の画像と名前 */
+main .conversation .message .avatar {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  flex: 0 0 auto;
+  width: 88px;
+  height: 88px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+main .conversation .message .avatar .avatar-initial {
+  position: relative;
+}
+
+main .conversation .message .avatar .avatar-image {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+main .conversation .message .avatar.has-image .avatar-initial {
+  display: none;
+}
+
+main .conversation .message .avatar.has-image .avatar-image {
+  display: block;
+}
+
+main .conversation .message.speaker-b .avatar-image {
+  transform: scaleX(-1);
+}
+
+main .conversation .message.speaker-a .avatar {
+  color: #245c58;
+  background: #d9efeb;
+}
+
+main .conversation .message.speaker-b .avatar {
+  color: #75541d;
+  background: #f8ebcc;
+}
+
+main .conversation .message .speaker-name {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  color: #526168;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* セリフの吹き出しと、話者側を向く三角 */
+main .conversation .message .speech {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--bubble-border, #e5ebed);
+  border-radius: 16px;
+  background: var(--bubble-background, #f7f9fa);
+  text-align: left;
+}
+
+main .conversation .message .speech::before,
+main .conversation .message .speech::after {
+  position: absolute;
+  top: 14px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  content: "";
+}
+
+main .conversation .message.speaker-a .speech {
+  justify-self: end;
+}
+
+main .conversation .message.speaker-a .speech::before {
+  right: -9px;
+  border-width: 8px 0 8px 9px;
+  border-color: transparent transparent transparent var(--bubble-border, #e5ebed);
+}
+
+main .conversation .message.speaker-a .speech::after {
+  top: 15px;
+  right: -7px;
+  border-width: 7px 0 7px 8px;
+  border-color: transparent transparent transparent var(--bubble-background, #f7f9fa);
+}
+
+main .conversation .message.speaker-b .speech {
+  --bubble-border: #f0e5c9;
+  --bubble-background: #fffaf0;
+}
+
+main .conversation .message.speaker-b .speech::before {
+  left: -9px;
+  border-width: 8px 9px 8px 0;
+  border-color: transparent var(--bubble-border) transparent transparent;
+}
+
+main .conversation .message.speaker-b .speech::after {
+  top: 15px;
+  left: -7px;
+  border-width: 7px 8px 7px 0;
+  border-color: transparent var(--bubble-background) transparent transparent;
+}
+
+/* CSVのimage行は吹き出しと同じ中央列に配置 */
+main .conversation .article-image {
+  display: grid;
+  grid-template-columns: var(--profile-width) minmax(0, 1fr) var(--profile-width);
+  align-items: start;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  --profile-width: 88px;
+}
+
+main .conversation .article-image .article-image-figure {
+  position: relative;
+  grid-column: 2;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+
+main .conversation .article-image img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #aeb8bd;
+  border-radius: 12px;
+}
+
+main .conversation .article-image .image-caption {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: #fff;
+  background: rgb(38 50 56 / 78%);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+main .conversation .article-image .image-load-error {
+  max-width: 100%;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #aeb8bd;
+  border-radius: 12px;
+  color: #526168;
+  background: #f7f9fa;
+  overflow-wrap: anywhere;
+}
+
+main .load-error {
+  padding: 12px 16px;
+  border: 1px solid #e8b8b8;
+  border-radius: 8px;
+  color: #8a2525;
+  background: #fff3f3;
+}
+
+main footer {
+  margin-top: 36px;
+  padding-top: 16px;
+  border-top: 1px solid #e8edef;
+  color: #748187;
+  font-size: 0.85rem;
+}
+
+/* 参考文献はfooterの後に分けて表示し、複数件を番号付きで並べます */
+main .references {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e8edef;
+}
+
+main .references ol {
+  margin: 0;
+  padding-left: 24px;
+}
+
+main .references li {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+main .references li + li {
+  margin-top: 8px;
+}
+
+main .references a {
+  color: #245c58;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* 800px以下ではスマートフォン向けの余白と文字サイズに切り替える */
+@media (max-width: 800px) {
+  :root {
+    font-size: 12px;
+  }
+
+  body {
+    padding: 16px 10px;
+  }
+
+  main {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+
+  main .eyebrow,
+  main footer {
+    font-size: 1rem;
+  }
+
+  main .conversation .message {
+    --profile-width: 48px;
+  }
+
+  main .conversation .message .speaker-profile {
+    top: -9px;
+    left: -10px;
+  }
+
+  main .conversation .message.speaker-a .speaker-profile {
+    right: -10px;
+  }
+
+  main .conversation .message .avatar {
+    width: 64px;
+    height: 64px;
+  }
+
+  main .character-introductions .character-avatar {
+    flex-basis: 56px;
+    width: 56px;
+    height: 56px;
+  }
+
+  main .conversation .message .speaker-name {
+    font-size: 1rem;
+  }
+
+  main .conversation .article-image {
+    --profile-width: 48px;
+  }
+
+  main .conversation .article-image .image-caption {
+    font-size: 1rem;
+  }
+}

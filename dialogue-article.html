@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CSV原稿を読み込んで表示する対話形式の記事です。">
+  <title>対話形式の記事</title>
+  <!-- 見た目の調整はCSSフォルダで管理します。 -->
+  <link rel="stylesheet" href="css/dialogue-article.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow" id="eyebrow"></p>
+      <h1 id="article-title"></h1>
+      <p class="introduction" id="introduction"></p>
+    </header>
+
+    <p class="load-error" id="load-error" role="alert" hidden></p>
+    <section class="character-introductions" id="character-introductions" aria-labelledby="character-introductions-title" hidden>
+      <h2 id="character-introductions-title">登場人物</h2>
+      <ul id="character-list"></ul>
+    </section>
+    <ol class="conversation" id="conversation" aria-label="会話"></ol>
+
+    <footer>
+      <p id="footer-text"></p>
+    </footer>
+
+    <section class="references" aria-labelledby="references-title">
+      <h2 id="references-title">参考文献</h2>
+      <ol id="reference-list"></ol>
+    </section>
+  </main>
+  <!-- CSVの読み込みと描画処理はJavaScriptフォルダで管理します。 -->
+  <script src="js/dialogue-article.js" defer></script>
+</body>
+</html>

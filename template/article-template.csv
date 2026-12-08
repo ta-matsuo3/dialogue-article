@@ -1,0 +1,13 @@
+type,key,text,image
+meta,eyebrow,"役割: 記事の冒頭に表示する短い案内。入力例: 会話でわかる HTMLの基本",
+meta,title,"役割: 記事のタイトル。入力例: HTMLって何をするもの？",
+meta,introduction,"役割: タイトルの下に表示する導入文。入力例: ふたりの会話でHTMLの基本を紹介します。",
+meta,footer,"役割: 記事の末尾に表示する補足。入力例: この記事は会話形式で解説します。",
+character,話者A,"役割: 会話前に表示するキャラクター紹介。複数人の場合は1人ずつ行を追加します。",
+character,話者B,"入力例: Web制作に詳しく、話者AにHTMLを教える先輩。",
+dialogue,話者A,"役割: 話者Aのセリフ。4列目は画像名（拡張子省略可）。空欄または画像がない場合はdefault.pngを表示。入力例: Webページを作るには何から始めればいい？",
+dialogue,話者B,"役割: 話者Bのセリフ。4列目は画像名（拡張子省略可）。入力例: まずはHTMLでページの構造を作ろう。",question
+image,画像の説明,images/sample.png,
+image,,https://example.com/sample.png,
+reference,"役割: 参考文献名・資料タイトル。URLがない場合は3列目を空欄にします。",,
+reference,"入力例: Web資料のタイトル","https://example.com/",
